@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "messages-analyzer"
+version = "0.1.0"
+description = "Analyze your Mac Messages history and generate beautiful HTML reports"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Dominic Seton", email = "your.email@example.com"}
+]
+keywords = ["messages", "imessage", "mac", "analysis", "analytics", "chat", "statistics"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Topic :: Communications :: Chat",
+    "Topic :: Utilities",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: MacOS :: MacOS X",
+]
+
+dependencies = [
+    "pandas>=2.0.0",
+    "click>=8.1.0",
+    "plotly>=5.14.0",
+    "jinja2>=3.1.0",
+    "python-dateutil>=2.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=23.0",
+    "flake8>=6.0",
+    "mypy>=1.0",
+]
+
+[project.scripts]
+messages-analyze = "messages_analyzer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/messages-analyzer"
+Documentation = "https://github.com/yourusername/messages-analyzer#readme"
+Repository = "https://github.com/yourusername/messages-analyzer"
+Issues = "https://github.com/yourusername/messages-analyzer/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["messages_analyzer*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+messages_analyzer = ["reports/templates/*.html"]
+
